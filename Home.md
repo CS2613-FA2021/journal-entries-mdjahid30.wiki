@@ -1,1 +1,3 @@
-Welcome to the journal-entries-mdjahid30 wiki!
+
+# Welcome to the journal-entries of JAHID.
+
