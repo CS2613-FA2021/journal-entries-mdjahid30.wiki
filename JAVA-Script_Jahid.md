@@ -4,8 +4,8 @@
 Syntax of Java Script is similar to JAVA. JavaScript and Java are completely different languages, both in concept and design. JavaScript was invented by Brendan Eich in 1995, and became an ECMA standard in 1997. `ECMA-262` is the official name of the standard. `ECMAScript` is the official name of the language. It is the programing language for the Web.
 
 # Syntax And Semantics
-Variables | Operators | Comments
-----------|----------|---------
+Variables | Operators | Comments | Data Types 
+----------|----------|---------|---------
 
 
 ### Variables
@@ -141,3 +141,58 @@ in my web page
 document.getElementById("myH").innerHTML = "My First Page";
 document.getElementById("myP").innerHTML = "My first paragraph.";
 ```
+
+***
+
+### Data Types
+
+In programming, data types is an important concept. To be able to operate on variables, it is important to know something about the type. There are some data types listed below:
+
+:point_right: **String**
+> A string (or a text string) is a series of characters like "John Doe". Strings are written with quotes. You can use single or double quotes. You can  use quotes inside a string, as long as they don't match the quotes surrounding the string. 
+*An example is given below:*
+```
+let answer2 = "He is called 'Johnny'";    // Single quotes inside double quotes
+let answer3 = 'He is called "Johnny"';    // Double quotes inside single quotes
+```
+
+:point_right: **Numbers**
+> JavaScript has only one type of numbers. Numbers can be written with, or without decimals. 
+*An example is given below:*
+```
+let x1 = 34.00;     // Written with decimals
+let x2 = 34;        // Written without decimals
+```
+
+:point_right: **Booleans**
+> Booleans can only have two values: true or false. It is similar to java. It is used in conditional methods. 
+*An example is given below:*
+```
+let x = 5;
+let y = 5;
+let z = 6;
+(x == y)       // Returns true
+(x == z)       // Returns false
+```
+
+:point_right: **Arrays**
+> JavaScript arrays are written with square brackets. Array items are separated by commas.
+*An example is given below:*
+```
+const cars = ["Saab", "Volvo", "BMW"];
+
+```
+
+:information_source: **Java Script Dynamics Data Types**
+> JavaScript has dynamic types. This means that the same variable can be used to hold different data types. JavaScript evaluates expressions from left to right. Different sequences can produce different results. Let's explain that more clearly through a example:-
+
+```
+// Here at first the program treat 16,4 as numbers and ADD them. Then reaches the String.
+let x = 16 + 4 + "Volvo";
+Output: 20Volvo
+
+// Here at first the program reaches String and treats the rest of the program as String.
+let x = "Volvo" + 16 + 4;
+Output: Volvo164
+```
+:sunglasses: This is something cool in JavaScript. :sunglasses:
