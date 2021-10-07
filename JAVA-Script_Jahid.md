@@ -196,3 +196,6 @@ let x = "Volvo" + 16 + 4;
 Output: Volvo164
 ```
 :sunglasses: This is something cool in JavaScript. :sunglasses:
+
+***
+
