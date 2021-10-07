@@ -116,3 +116,28 @@ output:- 29
 ***
 
 ### Comments
+
+Comments are two types. These are:
+1. **Single line**
+**Single line comments** start with `//`. Any text between `//` and the end of the line will be ignored by JavaScript (will not be executed). These are much similar like JAVA. 
+
+*Below is an example of **Single-Line Comment**:*
+```
+let x = 5;      // Declare x, give it the value of 5. These part is a comment(Not Executed).
+let y = x + 2;  // Declare y, give it the value of x + 2. These part is comment(Not Executed).
+```
+
+2. **Multiple lines**
+**Multi-line comments** start with `/*` and end with `*/`. Any text between `/*` and `*/` will be ignored by JavaScript. This example uses a multi-line comment (a comment block) to explain the code.
+
+*Below is an example of **Multiple lines Comment**:*
+```
+/*
+The code below will change
+the heading with id = "myH"
+and the paragraph with id = "myP"
+in my web page
+*/
+document.getElementById("myH").innerHTML = "My First Page";
+document.getElementById("myP").innerHTML = "My first paragraph.";
+```
