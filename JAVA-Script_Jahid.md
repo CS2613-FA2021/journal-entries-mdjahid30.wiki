@@ -203,3 +203,98 @@ Output: Volvo164
 # Data Structures And Libraries
 Objects | Functions | Built-In Functions | Libraries 
 ----------|----------|---------|---------
+
+### Objects
+
+JavaScript is an Object Oriented Programming (OOP) language. A programming language can be called *object-oriented* if it provides four basic capabilities: 
+
+- [ ] *Encapsulation* -> the capability to store related information, whether data or methods, together in an object.
+- [ ] *Aggregation* −> the capability to store one object inside another object.
+- [ ] *Inheritance* −> the capability of a class to rely upon another class (or number of classes) for some of its properties and methods.
+- [ ] *Polymorphism* −> the capability to write one function or method that works in a variety of different ways.
+
+Objects are composed of attributes. If an attribute contains a function, it is considered to be a method of the object, otherwise the attribute is considered a property. Object properties can be any of the three primitive data types, or any of the abstract data types, such as another object. Object properties are usually variables that are used internally in the object's methods, but can also be globally visible variables that are used throughout the page. The syntax for adding a property to an object is : 
+
+`objectName.objectProperty = propertyValue;`
+
+For example − The following code gets the document title using the "title" property of the document object.
+
+`var str = document.title;`
+
+*Let's go through different types of Object in Java Script.*
+
+:drop_of_blood: **Arrays Object** :drop_of_blood:
+
+The Array object lets you store multiple values in a single variable. It stores a fixed-size sequential collection of elements of the same type. An array is used to store a collection of data, but it is often more useful to think of an array as a collection of variables of the same type. The syntax to create an Array object -
+`var fruits = new Array( "apple", "orange", "mango" );`
+The Array parameter is a list of strings or integers. When you specify a single numeric parameter with the Array constructor, you specify the initial length of the array. You can create array by simply assigning values as follows −
+
+`var fruits = [ "apple", "orange", "mango" ];`
+
+The three major properties of Array are:-
+  1. **index** -> The property represents the zero-based index of the match in the string.
+  2. **input** -> This property is only present in arrays created by regular expression matches.
+  3. **length** -> Reflects the number of elements in an array.
+
+A couple of methods of **Array Object** is described below:-
+
+Method    |    Description    
+--------------- | ---------------
+*indexOf()* | Returns the first (least) index of an element within the array equal to the specified value, or -1 if none is found.
+*join()* |  Joins all elements of an array into a string.
+ *lastIndexOf()* |  Returns the last (greatest) index of an element within the array equal to the specified value, or -1 if none is found.
+*map()* | Creates a new array with the results of calling a provided function on every element in this array.
+ *pop()* | Removes the last element from an array and returns that element.
+ *push()* | Adds one or more elements to the end of an array and returns the new length of the array.
+
+
+:hourglass_flowing_sand: **Date Object** :hourglass_flowing_sand:
+
+The Date object is a datatype built into the JavaScript language. Date objects are created with the `new Date( )`. Once a Date object is created, a number of methods allow you to operate on it. Most methods simply allow you to get and set the year, month, day, hour, minute, second, and millisecond fields of the object, using either local time or UTC (universal, or GMT) time. You can use any of the following syntaxes to create a Date object using **Date()** constructor.
+`new Date( )`
+`new Date(milliseconds)`
+`new Date(datestring)`
+`new Date(year,month,date[,hour,minute,second,millisecond ])`
+
+The two properties of Array are:-
+  1. **constructor** -> Specifies the function that creates an object's prototype.
+  2. **prototype** -> The prototype property allows you to add properties and methods to an object.
+
+A couple of methods of **Date Object** is described below:-
+
+Method    |    Description    
+--------------- | ---------------
+*Date()* | Returns today's date and time
+*getDate()* |  Returns the day of the month for the specified date according to local time.
+ *getDay()* |  Returns the day of the week for the specified date according to local time.
+*valueOf()* | Returns the primitive value of a Date object.
+ *Date.parse()* | **Static Method,**Parses a string representation of a date and time and returns the internal millisecond representation of that date.
+ *Date.UTC()* | **Static Method,**Returns the millisecond representation of the specified UTC date and time.
+
+
+
+
+:triangular_ruler: **Math Object** :triangular_ruler:
+
+The math object provides you properties and methods for mathematical constants and functions. Unlike other global objects, Math is not a constructor. All the properties and methods of Math are static and can be called by using Math as an object without creating it. The Syntax we use for Math object:-
+
+`var pi_val = Math.PI;`
+`var sine_val = Math.sin(30);`
+
+Few properties of Array are:-
+  1. **PI** -> Ratio of the circumference of a circle to its diameter, approximately 3.14159.
+  2. **LN10** -> Natural logarithm of 10, approximately 2.302.
+  3. **LOG10E** -> Base 10 logarithm of E, approximately 0.434.
+  4. **SQRT2** -> Square root of 2, approximately 1.414.
+
+A couple of methods of **Math Object** is described below:-
+
+Method    |    Description    
+--------------- | ---------------
+*abs()* | Returns the absolute value of a number.
+*acos()* |  Returns the arccosine (in radians) of a number.
+ *ceil()* |  Returns the smallest integer greater than or equal to a number.
+*floor()* | Returns the largest integer less than or equal to a number.
+ *max()* | Returns the largest of zero or more numbers.
+ *min()* | Returns the smallest of zero or more numbers.
+
