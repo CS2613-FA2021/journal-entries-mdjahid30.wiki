@@ -201,7 +201,7 @@ Output: Volvo164
 
 
 # Data Structures And Libraries
-Objects | Functions | Built-In Functions | Libraries 
+Objects | Functions | Data Structures | Libraries 
 ----------|----------|---------|---------
 
 ### Objects
@@ -355,6 +355,35 @@ A self-invoking expression is executed automatically, without being called. Func
   let x = "Hello!!";  
 })();
 ```
+### Data Structures
+* **Linked List:**
+
+A linked list is a linear data structure similar to an array. However, unlike arrays, elements are not stored in a particular memory location or index. Rather each element is a separate object that contains a pointer or a link to the next object in that list. Each element (commonly called nodes) contains two items: the data stored and a link to the next node.
+*An example is given below:-*
+```
+const LinkedList = function() {
+  this.head = null;
+  this.size = 0;
+}
+const linked_list = new LinkedList();
+```
+
+* **Binary Search Tree:**
+
+Binary Search Tree is a tree-like data structure with a single root at the very top. They are a great way to store numeric values as their ordered nature allows for fast search and lookups. Compared to a normal tree, BST has the following properties:
+
+1. every left child has a smaller value than its parent
+2. every right child has a larger value than its parent
+3. every node can contain from 0 to 2 children.
+*An example is given below:-*
+```
+ function TreeNode(val, left, right) {
+     this.val = val
+     this.left = left
+     this.right = right
+ }
+```
+
 ### Libraries
 
 Libraries in programming languages are collections of prewritten code that users can use to optimize tasks. In javascript libraries are used widely to create different kind of applications and for web-development. A couple of interesting libraries are described below:
@@ -373,7 +402,11 @@ myElements = $(".intro");
 
 * **React:**
 
-React is a JavaScript library for building user interfaces. One of the most important aspects of React is the fact that you can create components, which are like custom, reusable HTML elements, to quickly and efficiently build user interfaces.
+React is a JavaScript library for building user interfaces. One of the most important aspects of React is the fact that you can create components, which are like custom, reusable HTML elements, to quickly and efficiently build user interfaces. 
+
+
+Some new libraries of JavaScript: 
+https://www.freecodecamp.org/news/10-javascript-libraries-you-should-try/
 
 
 
