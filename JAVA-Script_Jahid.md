@@ -310,5 +310,51 @@ function multiply(num1,num2) {
 console.log(multiply(5,3));
 
 ```
+There are couple ways function can be used in JavaScript. Like:-
+
+* **Function Expression:**
+
+A JavaScript function can also be defined using an expression. A function expression can be stored in a variable. Later this function can be used as an variable. This type of function is known as a Anonymous Function. *An example is given below:-*
+```
+var x = function (a, b)
+       {return a * b};
+
+var y = x(4, 3);
+```
+
+* **Function Constructor:**
+
+Functions can also be defined with a built-in JavaScript function constructor called Function(). This is quite similar to java. You can create more than one object with same values with the help of a constructor.*An example is given below:-*
+```
+function Student(name, id) {
+this.name = name;
+this.id = id;
+}
+
+var Student1 = new Student("jahid",2342); //Student object created.
+var Student2 = new Student("Arif",5683); //Student object created.
+
+```
+
+
+* **Function Hoisting:**
+
+Hoisting is JavaScript's default behavior of moving declarations to the top of the current scope. Hoisting applies to variable declarations and to function declarations. Because of this, JavaScript functions can be called before they are declared. *An example is given below:-*
+```
+add(5,7);
+function add(x,y){
+   return x+y;
+}
+```
+
+* **Self-Invoking Functions:**
+
+A self-invoking expression is executed automatically, without being called. Function expressions will execute automatically if the expression is followed by (). *An example is given below:-*
+```
+(function () {
+  let x = "Hello!!";  
+})();
+```
+
 
 
