@@ -409,4 +409,55 @@ Some new libraries of JavaScript:
 https://www.freecodecamp.org/news/10-javascript-libraries-you-should-try/
 
 
+***
+
+
+
+
+# Supported Paradigms
+
+Object-Oriented | Functional Programming | Procedural Programming 
+----------|----------|---------
+
+### Object-Oriented
+
+JavaScript is not a class-based object-oriented language. But it still has ways of using object oriented programming (OOP).JavaScript leverages its prototype nature to welcome OOP developers to its ecosystem. It also provides easy ways to creating prototypes and organize related data. JavaScript is a very good language to write object oriented web apps. It can support OOP because supports inheritance through prototyping also properties and methods. You can have polymorphism, encapsulation and many sub-classing paradigms.
+
+*An example is given below:-*
+
+```
+class Dog {
+    constructor(name, birthday) {
+        this.name = name;
+        this.birthday = birthday;
+    }
+
+    //Declare private variables
+    _attendance = 0;
+
+    getAge() {
+        //Getter
+        return this.calcAge();
+    }
+
+    calcAge() {
+        //calculate age using today's date and birthday
+        return Date.now() - this.birthday;
+    }
+    
+    bark() {
+        return console.log("Woof!");
+    }
+
+    updateAttendance() {
+        //add a day to the dog's attendance days at the petsitters
+        this._attendance++;
+    }
+}
+```
+
+### Functional Programming
+
+
+### Procedural Programming
 
