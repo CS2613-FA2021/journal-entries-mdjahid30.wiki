@@ -355,6 +355,25 @@ A self-invoking expression is executed automatically, without being called. Func
   let x = "Hello!!";  
 })();
 ```
+### Libraries
+
+Libraries in programming languages are collections of prewritten code that users can use to optimize tasks. In javascript libraries are used widely to create different kind of applications and for web-development. A couple of interesting libraries are described below:
+
+* **jQuery:**
+
+The purpose of jQuery is to make it much easier to use JavaScript on your website. jQuery takes a lot of common tasks that require many lines of JavaScript code to accomplish, and wraps them into methods that you can call with a single line of code. jQuery also simplifies a lot of the complicated things from JavaScript, like AJAX calls and DOM manipulation. jQuery also lets developers retrieve information without refreshing a page. *A sample code of jQuery is given below:*
+```
+//For finding HTML element by class name
+//JavaScript
+myElements = document.getElementsByClassName("intro");
+
+//jQuery
+myElements = $(".intro");
+```
+
+* **React:**
+
+React is a JavaScript library for building user interfaces. One of the most important aspects of React is the fact that you can create components, which are like custom, reusable HTML elements, to quickly and efficiently build user interfaces.
 
 
 
