@@ -461,11 +461,54 @@ class Dog {
 
 ### :hourglass:Functional Programming
 
+Functional Programming is a programming paradigm where you mostly construct and structure your code using functions. These functions take input which is called as arguments then shows the output based on the inputs being taken which, given the same input always results in the same output. It doesn’t allow any mutation nor shared state, as functions should remain pure and true to their expression under this paradigm. It is declarative rather than imperative/procedural. 
+* **First-Class:**
+Functional Programming is its functions are first-class citizens: you can always insert functions inside a function without any restrictions present.
+```
+function executeFunctions(x, y) {
+   const add = (x, y) => x + y;
+   const subtract = (x, y) => x — y;
+   console.log(`sum: ${add(x,y)}`);
+   console.log(`difference: ${subtract(x,y)}`);
+}
+
+```
+* **Higher-Order Functions:**
+A higher-order function is a function that gets a function as an argument. It may or may not return a function as its resulting output.
+```
+function greaterThan(n) {
+   return x => x > n;
+}
+let greaterThanTwo = greaterThan(2);
+console.log(greaterThanTwo(5));
+
+```
+* **Function Composition:**
+Function Composition is an act of composing/creating functions that allow you to further simplify and compress your functions by taking functions as an argument and return an output. It may also return another function as its output other than numerical/string values.
+
+```
+var compose = (f, g) => (x) => f(g(x));
+```
+
 
 ### :hourglass:Procedural Programming
 
+JavaScript support Procedural programming along with OOP. Procedural programming uses a structured approach to coding the program where the functionality of the program is broken down into a number of functions or subroutines to make it easier to follow and reduce the need to repeat code. This is mainly used to make code easier to read, easier to follow/debug and lets you abstract commonly used chunks of code into well written snippets of code. 
 
+```
+const button = document.querySelector('button');
 
+const doSomething = () => {
+  // do something...
+}
+```
+In this snippet, we have four steps:
+1. Get access to the first <button> element and store it in a constant (button)
+2. Define a function doSomething
+3. Add an event listener to the button and run doSomething upon a click event
+4. Execute any code inside of doSomething
+
+button.addEventListener('click', doSomething);
 
 ***
 
