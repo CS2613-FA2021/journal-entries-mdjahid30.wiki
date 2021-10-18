@@ -204,7 +204,7 @@ Output: Volvo164
 Objects | Functions | Data Structures | Libraries 
 ----------|----------|---------|---------
 
-### Objects
+### :hourglass:Objects
 
 JavaScript is an Object Oriented Programming (OOP) language. A programming language can be called *object-oriented* if it provides four basic capabilities: 
 
@@ -298,7 +298,9 @@ Method    |    Description
  *max()* | Returns the largest of zero or more numbers.
  *min()* | Returns the smallest of zero or more numbers.
 
-### Functions
+
+
+### :hourglass:Functions
 
 A JavaScript function is defined with the function keyword, followed by a name, followed by parentheses (). Function names can contain letters, digits, underscores, and dollar signs (same rules as variables). The parentheses may include parameter names separated by commas: **(parameter1, parameter2, ...)**. The code to be executed, by the function, is placed inside curly brackets: `{}`. When JavaScript reaches a **return statement**, the function will stop executing. *A simple function is shown below:-*
 
@@ -355,7 +357,8 @@ A self-invoking expression is executed automatically, without being called. Func
   let x = "Hello!!";  
 })();
 ```
-### Data Structures
+### :hourglass:Data Structures
+
 * **Linked List:**
 
 A linked list is a linear data structure similar to an array. However, unlike arrays, elements are not stored in a particular memory location or index. Rather each element is a separate object that contains a pointer or a link to the next object in that list. Each element (commonly called nodes) contains two items: the data stored and a link to the next node.
@@ -384,7 +387,7 @@ Binary Search Tree is a tree-like data structure with a single root at the very 
  }
 ```
 
-### Libraries
+### :hourglass:Libraries
 
 Libraries in programming languages are collections of prewritten code that users can use to optimize tasks. In javascript libraries are used widely to create different kind of applications and for web-development. A couple of interesting libraries are described below:
 
@@ -419,7 +422,7 @@ https://www.freecodecamp.org/news/10-javascript-libraries-you-should-try/
 Object-Oriented | Functional Programming | Procedural Programming 
 ----------|----------|---------
 
-### Object-Oriented
+### :hourglass:Object-Oriented
 
 JavaScript is not a class-based object-oriented language. But it still has ways of using object oriented programming (OOP).JavaScript leverages its prototype nature to welcome OOP developers to its ecosystem. It also provides easy ways to creating prototypes and organize related data. JavaScript is a very good language to write object oriented web apps. It can support OOP because supports inheritance through prototyping also properties and methods. You can have polymorphism, encapsulation and many sub-classing paradigms.
 
@@ -456,8 +459,66 @@ class Dog {
 }
 ```
 
-### Functional Programming
+### :hourglass:Functional Programming
 
 
-### Procedural Programming
+### :hourglass:Procedural Programming
 
+
+
+
+***
+
+
+# Under the Hood
+
+Scripting Language | Memory Management | Pros & Cons
+----------|----------|---------
+
+### :hourglass:Scripting Language
+A **scripting language** is a programming language that is interpreted. It is translated into machine code when the code is run, rather than beforehand. Scripting languages are often used for short scripts over full computer programs. ***JavaScript***, ***Python***, and ***Ruby*** are all examples of scripting languages. Scripting language (also known as scripting, or script) is a series of commands that are able to be executed without the need for compiling. Scripting languages use a program known as an interpreter to translate commands and are directly interpreted from source code, not requiring a compilation step. Other programming languages, on the other hand, may require a compiler to translate commands into machine code before it can execute those commands.
+
+There are two types of scripting languages: ***server-side*** and ***client-side***. The only significant difference between the two is that the former requires a server for its processing. 
+*Some examples of cilent-side and server-side scripting language is given below:*
+**Client-Side** | **Server-Side**
+----------|----------
+JAVA | CSS
+Node.js | JavaScript
+Python | HTML
+
+### :hourglass:Memory Management
+
+Low-level languages like C, have manual memory management primitives such as malloc() and free(). In contrast, JavaScript automatically allocates memory when objects are created and frees it when they are not used anymore (garbage collection). This automaticity is a potential source of confusion: it can give developers the false impression that they don't need to worry about memory management.
+
+* **Memory Life cycle:**
+
+> Regardless of the programming language, the memory life cycle is pretty much always the same:
+> 1. Allocate the memory you need
+> 2. Use the allocated memory (read, write)
+> 3. Release the allocated memory when it is not needed anymore
+
+* **Allocation of Memory:**
+
+> *Value initialization*: In order to not bother the programmer with allocations, JavaScript will automatically allocate memory when values are initially declared.
+
+> *Allocation via function calls*: Some function calls result in object allocation.
+
+> *Using values*: Using values basically means reading and writing in allocated memory. This can be done by reading or writing the value of a variable or an object property or even passing an argument to a function.
+
+* **Release of Memory:**
+> The majority of memory management issues occur at this phase. The most difficult aspect of this stage is determining when the allocated memory is no > > longer needed. Low-level languages require the developer to manually determine at which point in the program the allocated memory is no longer needed > and to release it. Some high-level languages, such as JavaScript, utilize a form of automatic memory management known as garbage collection (GC). The purpose of a garbage collector is to monitor memory allocation and determine when a block of allocated memory is no longer needed and reclaim it. This automatic process is an approximation since the general problem of determining whether or not a specific piece of memory is still needed is undecidable.
+
+### :hourglass:Pros & Cons
+There are a lot of pros and cons of JavaScript. Some of them are described below:-
+**Pros:**
+* Full integration with HTML/CSS.
+* Support by all major browsers and enabled by default.
+* No requirement to compile, although occasionally it is necessary.
+* Easy to transfer between operating systems.
+* Scripting languages make web pages look awesome.
+* Easier to learn and write.
+
+**Cons:**
+* JavaScript on a webpage may not read/write arbitrary files on the hard disk, copy them or execute programs. It has no direct access to OS functions.
+* JavaScript from one page may not access the other if they come from different sites (from a different domain, protocol or port).
+* JavaScript can easily communicate over the net to the server where the current page came from. But its ability to receive data from other sites/domains is crippled.
