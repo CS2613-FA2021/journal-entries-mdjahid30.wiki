@@ -1,1 +1,19 @@
-Welcome to the journal-entries-mdjahid30 wiki!
+# Racket
+
+## Introduction:
+
+***
+
+# Syntax and Semantics:
+
+***
+
+ # Data structures and Libraries:
+
+***
+
+# Programming Paradigms:
+
+***
+
+# Under the Hood:
