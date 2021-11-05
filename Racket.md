@@ -135,6 +135,98 @@ In general, you want to make your code as legible as possible. Because people ha
 ***
 
  # Data structures and Libraries:
+Vectors | Hash Tables | Structure | Libraries 
+----------|----------|---------|---------
+
+### Vectors
+
+A **vector** is an array of values, indexed by loca­tion and opti­mized for random access. Though vectors come in ***immutable*** and ***mutable*** vari­ants, the length of a vector is always fixed. A basic mutable vector can be made with vector.
+1. Values are retrieved with `vector-ref.`
+2. values are changed with `vector-set.`
+*Another special thing is that Vectors and lists can be mutu­ally converted with `vector->list` and `list->vector`.*
+
+*An example code is given below :-*
+```
+(define vec (vector 'sym "str" 42))
+vec                         ; '#(sym "str" 42)
+(vector-ref vec 0)          ; 'sym
+(vector-ref vec 1)          ; "str"
+(vector-ref vec 2)          ; 42
+(vector-set! vec 0 'foo)
+(vector-set! vec 1 "bar")
+vec                         ; '#(foo "bar" 42)
+(vector-set! vec 1 25)
+vec                         ; '#(foo 25 42)
+
+```
+
+### Hash Tables
+
+A **hash table** is a mapping of keys to values, which can them­selves be any data type. A hash table can be **mutable** —meaning, values can be added, deleted, or updated. And hash table can also be **immutable** . An immutable hash table is created with `hash` and A mutable hash table is created with `make-hash`, and then can be changed with `hash-set`.
+1. Hash values can be retrieved with hash-ref.
+2. Mutable hash table created using `make-hash`.
+3. Immutable hash table created using `hash`.
+4. Hash table changed using `hash-set`.
+
+*An example code is given below :-*
+```
+(define mht (make-hash))
+(hash-set! mht 'foo "bar")
+(hash-ref mht 'foo)          ; "bar"
+(hash-set! mht 'foo 42)
+(hash-ref mht 'foo)          ; 42
+
+```
+
+### Structures
+
+A struc­ture type is a user-defined data struc­ture with an arbi­trary number of fields. Like a hash table, a struc­ture type allows access to its fields by name. The `struct` form defines the struc­ture type itself, and also manu­fac­tures a `pred­i­cate`, plus `getters` and, for mutable struc­ture types, `setters` for each field.
+1. The getters and setters have read­able names.
+2. The struc­ture type can have fields added to its defi­n­i­tion without changing existing refer­ences.
+
+*An example code is given below :-*
+```
+(struct style (color size weight))
+(define s (style "red" 42 'bold))
+s                                    ; (style "red" 42 'bold)
+(style? s)                           ; #t
+(style-color s)                      ; "red"
+(set-style-color! s "blue")
+(style-color s)                      ; "blue"
+```
+
+### Libraries
+Every Racket source file begins with a #lang line The #lang line spec­i­fies what language should be used to inter­pret the source code in the file. There can be only one #lang line per source file. It’s always the first line of code. Most often, the simple #lang name nota­tion is used to invoke a language. We are going to describe two of the libraries which are very common in racket. The `#lang racket` and `#lang slideshow`.
+
+* **#lang racket:**
+
+The #lang line that starts a Racket module declares the base language of the module. By “Racket,” we usually mean #lang followed by the base language racket or racket/base. The Racket distribution provides additional languages, including the following:
+1. `typed/racket` it's like racket, but statically typed.
+2. `frtime` this changes evaluation in an even more radical way to support reactive programming.
+3. `scribble/base` this is a language, which looks more like Latex than Racket, for writing documentation.
+
+* **#lang slideshow:**
+
+The slideshow module acts as a language that includes all of racket except for printable<%>, also pict-creating functions from pict and slide-composing functions from slideshow/base. This is mostly used for creating slide presentation.
+The main Slideshow function is slide, which adds a slide to the presentation with a given content. The slide function accepts any number of arguments.  For example, the “Hello World” presentation can be defined by the following module:
+
+```
+#lang slideshow 
+ 
+(slide
+ (t "Hello World!"))
+
+```
+Various functions format paragraphs and generate bulleted items for lists. For example, item creates a bulleted paragraph that spans the middle two-third of the slide:
+
+```
+#lang slideshow
+ 
+(slide
+ (item "If you want to create an example, you"
+      "can always do something with" (bt "Hello World!"))
+
+```
 
 ***
 
