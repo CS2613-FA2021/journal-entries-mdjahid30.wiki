@@ -116,7 +116,9 @@ A pair joins two arbitrary values. The cons procedure constructs pairs, and the 
 
 ### Comments
 
-In general, you want to make your code as legible as possible. Because people have to understand your code, you should add comments in clear English to your code. In Racket you can do this using semicolons. Any text that appears after a semicolon on a line will be a comment and Racket will not evaluate that text. We use semi-colon `;` for single line comment and for block of comments we use hash `#|` `#|` . The comments can also be nested using hash, 
+In general, you want to make your code as legible as possible. Because people have to understand your code, you should add comments in clear English to your code. In Racket you can do this using semicolons. Any text that appears after a semicolon on a line will be a comment and Racket will not evaluate that text. We use semi-colon `;` for single line comment and for block of comments we use hash `#|` `#|` . The comments can also be nested using hash.
+1. Single line comment using `;`.
+2. Block of comments using `#| ...Comments... #|`   
 
 *An example code is given below :-*
 ```
