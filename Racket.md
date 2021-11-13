@@ -10,7 +10,7 @@
 Variables | Operators | Data Types | Comments 
 ----------|----------|---------|---------
 
-### Variables
+### :bulb:Variables
 To declare a variable we don't have to mention a data type. We just have to use the keyword `define`. And to assign a value to the variable we just have to follow this format:-  `(define variable_Name <value>)`.
 *An appropriate example is given below:-*
 
@@ -20,7 +20,7 @@ To declare a variable we don't have to mention a data type. We just have to use 
 (define result 50)
 ```
 
-### Operators
+### :bulb:Operators
 
 Racket also have operators like Arithmetic operators, Boolean operators, Numbers etc.
 
@@ -64,12 +64,12 @@ False | #f
 
 ```
  
-### Data Types
+### :bulb:Data Types
 
 In racket there are couple of Built-In Data types. From those we are going to describe some of the most used and important data types.
 * **Strings:**
 
-A string is a fixed-length array of characters. It prints using double quotes, where double quote and backslash characters within the string are escaped with backslashes. Other common string escapes are supported, including \n for a linefeed, \r for a carriage return, octal escapes using \ followed by up to three octal digits, and hexadecimal escapes with \u (up to four digits). Unprintable characters in a string are normally shown with \u when the string is printed. We can also connect two strings using **append**.
+> A string is a fixed-length array of characters. It prints using double quotes, where double quote and backslash characters within the string are escaped with backslashes. Other common string escapes are supported, including \n for a linefeed, \r for a carriage return, octal escapes using \ followed by up to three octal digits, and hexadecimal escapes with \u (up to four digits). Unprintable characters in a string are normally shown with \u when the string is printed. We can also connect two strings using **append**.
 
 *An example code is given below :-*
 ```
@@ -81,7 +81,7 @@ A string is a fixed-length array of characters. It prints using double quotes, w
 ```
 * **Pairs & Lists:**
 
-A pair joins two arbitrary values. The cons procedure constructs pairs, and the car and cdr procedures extract the first and second elements of the pair, respectively. The pair? predicate recognizes pairs. Some pairs print by wrapping parentheses around the printed forms of the two pair elements, putting a **<'>** at the beginning and a . between the elements.
+> A pair joins two arbitrary values. The cons procedure constructs pairs, and the car and cdr procedures extract the first and second elements of the pair, respectively. The pair? predicate recognizes pairs. Some pairs print by wrapping parentheses around the printed forms of the two pair elements, putting a **<'>** at the beginning and a . between the elements.
 *An example code is given below :-*
 ```
 (cons 1 2)
@@ -100,7 +100,7 @@ A pair joins two arbitrary values. The cons procedure constructs pairs, and the 
 
 * **Boolean:**
 
-*Racket* has two distinguished constants to represent ***boolean*** values: #t for true and #f for false. Uppercase #T and #F are parsed as the same values, but the lowercase forms are preferred. The `boolean?` procedure recognizes the two ***boolean*** constants. In the result of a test expression for ***if***, ***cond***, ***and***, ***or*** etc. However, any value other than `#f` counts as *true*.
+> *Racket* has two distinguished constants to represent ***boolean*** values: #t for true and #f for false. Uppercase #T and #F are parsed as the same values, but the lowercase forms are preferred. The `boolean?` procedure recognizes the two ***boolean*** constants. In the result of a test expression for ***if***, ***cond***, ***and***, ***or*** etc. However, any value other than `#f` counts as *true*.
 
 *An example code is given below :-*
 ```
@@ -114,7 +114,7 @@ A pair joins two arbitrary values. The cons procedure constructs pairs, and the 
 #f               ; false
 ```
 
-### Comments
+### :bulb:Comments
 
 In general, you want to make your code as legible as possible. Because people have to understand your code, you should add comments in clear English to your code. In Racket you can do this using semicolons. Any text that appears after a semicolon on a line will be a comment and Racket will not evaluate that text. We use semi-colon `;` for single line comment and for block of comments we use hash `#|` `#|` . The comments can also be nested using hash.
 1. Single line comment using `;`.
@@ -138,7 +138,7 @@ In general, you want to make your code as legible as possible. Because people ha
 Vectors | Hash Tables | Structure | Libraries 
 ----------|----------|---------|---------
 
-### Vectors
+### :label:Vectors
 
 A **vector** is an array of values, indexed by loca­tion and opti­mized for random access. Though vectors come in ***immutable*** and ***mutable*** vari­ants, the length of a vector is always fixed. A basic mutable vector can be made with vector.
 1. Values are retrieved with `vector-ref.`
@@ -160,7 +160,7 @@ vec                         ; '#(foo 25 42)
 
 ```
 
-### Hash Tables
+### :label:Hash Tables
 
 A **hash table** is a mapping of keys to values, which can them­selves be any data type. A hash table can be **mutable** —meaning, values can be added, deleted, or updated. And hash table can also be **immutable** . An immutable hash table is created with `hash` and A mutable hash table is created with `make-hash`, and then can be changed with `hash-set`.
 1. Hash values can be retrieved with hash-ref.
@@ -178,7 +178,7 @@ A **hash table** is a mapping of keys to values, which can them­selves be any d
 
 ```
 
-### Structures
+### :label:Structures
 
 A struc­ture type is a user-defined data struc­ture with an arbi­trary number of fields. Like a hash table, a struc­ture type allows access to its fields by name. The `struct` form defines the struc­ture type itself, and also manu­fac­tures a `pred­i­cate`, plus `getters` and, for mutable struc­ture types, `setters` for each field.
 1. The getters and setters have read­able names.
@@ -195,20 +195,20 @@ s                                    ; (style "red" 42 'bold)
 (style-color s)                      ; "blue"
 ```
 
-### Libraries
+### :label:Libraries
 Every Racket source file begins with a #lang line The #lang line spec­i­fies what language should be used to inter­pret the source code in the file. There can be only one #lang line per source file. It’s always the first line of code. Most often, the simple #lang name nota­tion is used to invoke a language. We are going to describe two of the libraries which are very common in racket. The `#lang racket` and `#lang slideshow`.
 
 * **#lang racket:**
 
-The #lang line that starts a Racket module declares the base language of the module. By “Racket,” we usually mean #lang followed by the base language racket or racket/base. The Racket distribution provides additional languages, including the following:
-1. `typed/racket` it's like racket, but statically typed.
-2. `frtime` this changes evaluation in an even more radical way to support reactive programming.
-3. `scribble/base` this is a language, which looks more like Latex than Racket, for writing documentation.
+> The #lang line that starts a Racket module declares the base language of the module. By “Racket,” we usually mean #lang followed by the base language racket or racket/base. The Racket distribution provides additional languages, including the following:
+> 1. `typed/racket` it's like racket, but statically typed.
+> 2. `frtime` this changes evaluation in an even more radical way to support reactive programming.
+> 3. `scribble/base` this is a language, which looks more like Latex than Racket, for writing documentation.
 
 * **#lang slideshow:**
 
-The slideshow module acts as a language that includes all of racket except for printable<%>, also pict-creating functions from pict and slide-composing functions from slideshow/base. This is mostly used for creating slide presentation.
-The main Slideshow function is slide, which adds a slide to the presentation with a given content. The slide function accepts any number of arguments.  For example, the “Hello World” presentation can be defined by the following module:
+> The slideshow module acts as a language that includes all of racket except for printable<%>, also pict-creating functions from pict and slide-composing functions from slideshow/base. This is mostly used for creating slide presentation.
+> The main Slideshow function is slide, which adds a slide to the presentation with a given content. The slide function accepts any number of arguments.  For example, the “Hello World” presentation can be defined by the following module:
 
 ```
 #lang slideshow 
