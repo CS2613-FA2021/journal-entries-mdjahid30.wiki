@@ -235,3 +235,5 @@ Various functions format paragraphs and generate bulleted items for lists. For e
 ***
 
 # Under the Hood:
+
+Racket is a general purpose, scripting language and it is a descendant of Lisp. The language also comes with primitives, such as eventspaces and custodians, which control resource management and enables the language to act like an operating system for loading and managing other programs.
