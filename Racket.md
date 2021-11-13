@@ -236,4 +236,55 @@ Various functions format paragraphs and generate bulleted items for lists. For e
 
 # Under the Hood:
 
+Scripting Language | Memory Management | Pros & Cons
+----------|----------|---------
+
+### Language and compile, execution
+
+Compiled code produced by raco make relies on Racket executables to provide run-time support to the compiled code. However, raco exe can package code together with its run-time support to form an executable, and raco distribute can package the executable into a distribution that works on other machines. *Running an executable produced by raco exe will not improve performance over raco make.*
+
+The raco exe command embeds a module, from source or byte code, into a copy of the racket executable. he created executable invokes the embedded module on startup. The --gui flag causes the program to be embedded in a copy of the gracket executable. If the embedded module refers to other modules via require, then the other modules are also included in the embedding executable.
+
+*For example, the command:*
+` raco exe --gui hello.rkt ` produces either "hello.exe" (Windows), "hello.app" (Mac OS), or "hello" (Unix), which runs the same as running the "hello.rkt" module in gracket.
+
+Racket is a general purpose, scripting language and it is a descendant of Lisp. The language also comes with primitives, such as eventspaces and custodians, which control resource management and enables the language to act like an operating system for loading and managing other programs.
+
+### Memory
+
+Racket uses both malloc and allocation functions provided by a garbage collector. Racket CGC uses a conservative garbage collector. This garbage collector normally only recognizes pointers to the beginning of allocated objects. Thus, a pointer into the middle of a GC-allocated string will normally not keep the string from being collected. The exception to this rule is that pointers saved on the stack or in registers may point to the middle of a collectable object. Thus, it is safe to loop over an array by incrementing a local pointer variable. 
+
+The basic collector allocation functions are: 
+
+* **scheme_malloc:**
+> Allocates collectable memory that may contain pointers to collectable objects; for 3m, the memory must be an array of pointers 
+
+* **scheme_malloc_atomic:** 
+> Allocates collectable memory that does not contain pointers to collectable objects. If the memory does contain pointers, they are invisible to the collector and will not prevent an object from being collected.
+
+* **scheme_malloc_tagged:**
+> Allocates collectable memory that contains a mixture of pointers and atomic data. With the conservative collector, this function is the same as scheme_malloc, but on 3m, the type tag stored at the start of the block is used to determine the size and shape of the object for future garbage collection.
+
+
+### Pros and Cons
+
+* **Pros**
+
+1. Racket is a modern functional programming language, a dialect of Lisp and Scheme, good for exploration of ideas and rapid prototyping.
+2. Racket is ideal for LOP because of its macro system. Macros are indispensable for making languages because they make compiler-style code transformations easy. Racket's macro system is better than any other.
+3. Racket has advanced linguistic support for creating process-like abstractions within the language.
+4. Racket has delimited continuations. This gives enormous power in creating control abstractions. This too changes the way you architect systems.
+5. It makes learning other, more popular, languages easier. Racket can reduce to any other language. 
+
+
+* **Cons**
+
+1. Like other language (Python, JAVA, JavaScript) it doesn't have a wide following and an immense community.
+2. We have to use a lot of parenthesis. So, one can make error easily and it's hard to edit a program later.
+3. Racket is not the fastest language as it could be. Other schemes/Lisps are quite a bit faster than Racket. 
+4. It’s got a dedicated IDE, or requires a specialized setup in other editors.
+5. Racket has a huge difference in Syntax and Semantics compared to other languages. And it also function pretty much differently than other languages.
+ 
+
+
 Racket is a general purpose, scripting language and it is a descendant of Lisp. The language also comes with primitives, such as eventspaces and custodians, which control resource management and enables the language to act like an operating system for loading and managing other programs.
