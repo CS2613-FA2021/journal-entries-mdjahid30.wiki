@@ -232,16 +232,99 @@ Various functions format paragraphs and generate bulleted items for lists. For e
 
 # Programming Paradigms:
 
-Functional Programming | Object-Oriented | ???????
+Functional Programming | Object-Oriented | Imperative/procedural
 ----------|----------|---------
 
-Racket is a general-purpose, multi-paradigm programming language based on the Scheme dialect of Lisp. It is designed as a platform for programming language design and implementation.
+**Racket** is a general-purpose, multi-paradigm programming language based on the ***Scheme dialect of Lisp***. It is designed as a platform for programming language design and implementation.
 
-### Functional Programming
-Racket is what is called a functional programming language. It treats functions, variables and numbers in a way very similar to math. Racket belongs to a cate­gory of languages—also including Scheme, Common Lisp, and Haskell—that are asso­ci­ated with func­tional program­ming. Func­tional program­ming is a style of program­ming where func­tions receive certain data as input, process only that data, and return a result.
+### :beginner:Functional Programming:beginner:
+**Racket** is what is called a ***functional programming language***. It treats functions, variables and numbers in a way very similar to math. Racket belongs to a cate­gory of languages—also including ***Scheme, Common Lisp, and Haskell***—that are asso­ci­ated with ***func­tional program­ming***. Func­tional program­ming is a style of program­ming where func­tions receive certain data as input, process only that data, and return a result.
 
-### Object-Oriented
+* **First-Class:**
+> Racket support the First-Class functions. To be a First-class functions it has to follow some properties. Like:- 
+> 1. It can be named by a variable
+> 2. It can be passed as an argument to a function
+> 3. It can be returned as the result of a function
+> 4. It can be stored as an element in a data structure. (e.g., a list); 
 
+*An example code is given below:*
+```Racket
+
+;;;;;;;;;;;; Function can be named ;;;;;;;;;;
+
+(define dbl (λ (x) (* 2 x)))
+(define avg (λ (a b) (/ (+ a b) 2))))
+(define pow
+ (λ (base expt)
+ (if (= expt 0)
+ 1
+ (* base (pow base (- expt 1)))))) 
+
+;;;;;;;;;; Here Functions can be Returned as Results from Other Functions;;;;;;;;	
+
+(define make-linear-function
+ (λ (a b) ; a and b are numbers
+ (λ (x) (+ (* a x) b))))
+(define 4x+7 (make-linear-function 4 7)) 
+
+;;;;;;;;;;Functions passed as arguments ;;;;;;;;;;;
+
+(define app-3-5 (λ (f) (f 3 5))
+(define sub2 (λ (x y) (- x y)))
+(app-3-5 sub2) 
+
+
+```
+
+* **Higher order**
+> A higher order function is a function that gets a function as a argument. And Racket support Higher-Order Function. For example: mapping (`map`)
+
+*An example code is given below:*
+
+```Racket
+
+(define (my-map f xs)
+ (if (null? xs)
+ null
+ (cons (f (first xs))
+ (my-map f (rest xs)))))
+
+```
+
+### :beginner:Object-Oriented:beginner:
+
+**Racket** originated in the functional world of programming languages, it also is a ***full-fledged class-based, object-oriented programming language***. In Racket the class system allows a program to define a **new class (a derived class)** in terms of an **existing class (the superclass)** using `inheritance`, `overriding`, and `augmenting`. These three terms are explained below:
+
+* **Inheritance:**
+> An object of a derived class supports methods and instantiates fields declared by the derived class’s superclass, as well as methods and fields declared in the derived class expression.
+
+* **Overriding:**
+> Some methods declared in a superclass can be replaced in the derived class. References to the overridden method in the superclass use the implementation in the derived class.
+
+* **Augmenting:**
+> Some methods declared in a superclass can be merely extended in the derived class. The superclass method specifically delegates to the augmenting method in the derived class.
+
+*An example code is given below:*
+
+```Racket
+(class object%
+  (init size)                ; initialization argument
+ 
+  (define current-size size) ; field
+ 
+  (super-new)                ; superclass initialization
+ 
+  (define/public (get-size)
+    current-size)
+ 
+  (define/public (grow amt)
+    (set! current-size (+ amt current-size)))
+ 
+  (define/public (eat other-fish)
+    (grow (send other-fish get-size))))
+
+```
+### :beginner:Imperative/procedural:beginner:
 
 ***
 
