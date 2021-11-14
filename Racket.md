@@ -10,17 +10,17 @@
 Variables | Operators | Data Types | Comments 
 ----------|----------|---------|---------
 
-### :bulb:Variables
+### :bulb:Variables:bulb:
 To declare a variable we don't have to mention a data type. We just have to use the keyword `define`. And to assign a value to the variable we just have to follow this format:-  `(define variable_Name <value>)`.
 *An appropriate example is given below:-*
 
-```
+```Racket
 (define name "unknown")
 
 (define result 50)
 ```
 
-### :bulb:Operators
+### :bulb:Operators:bulb:
 
 Racket also have operators like Arithmetic operators, Boolean operators, Numbers etc.
 
@@ -57,14 +57,14 @@ True | #t
 False | #f
 
 *An example code of operators is given below :-*
-```
+```Racket
 (+ 1 3) ; result 1+3=4
 
 (not #t) ; =>#f means false
 
 ```
  
-### :bulb:Data Types
+### :bulb:Data Types:bulb:
 
 In racket there are couple of Built-In Data types. From those we are going to describe some of the most used and important data types.
 * **Strings:**
@@ -72,7 +72,7 @@ In racket there are couple of Built-In Data types. From those we are going to de
 > A string is a fixed-length array of characters. It prints using double quotes, where double quote and backslash characters within the string are escaped with backslashes. Other common string escapes are supported, including \n for a linefeed, \r for a carriage return, octal escapes using \ followed by up to three octal digits, and hexadecimal escapes with \u (up to four digits). Unprintable characters in a string are normally shown with \u when the string is printed. We can also connect two strings using **append**.
 
 *An example code is given below :-*
-```
+```Racket
 "Apple" ; Output= Apple
 
 (display " \"Hello\" world")  ; Output= "Hello" world
@@ -83,7 +83,7 @@ In racket there are couple of Built-In Data types. From those we are going to de
 
 > A pair joins two arbitrary values. The cons procedure constructs pairs, and the car and cdr procedures extract the first and second elements of the pair, respectively. The pair? predicate recognizes pairs. Some pairs print by wrapping parentheses around the printed forms of the two pair elements, putting a **<'>** at the beginning and a . between the elements.
 *An example code is given below :-*
-```
+```Racket
 (cons 1 2)
 '(1 . 2)
 
@@ -103,7 +103,7 @@ In racket there are couple of Built-In Data types. From those we are going to de
 > *Racket* has two distinguished constants to represent ***boolean*** values: #t for true and #f for false. Uppercase #T and #F are parsed as the same values, but the lowercase forms are preferred. The `boolean?` procedure recognizes the two ***boolean*** constants. In the result of a test expression for ***if***, ***cond***, ***and***, ***or*** etc. However, any value other than `#f` counts as *true*.
 
 *An example code is given below :-*
-```
+```Racket
 > (= 2 (+ 1 1))
 #t               ; true
 
@@ -114,14 +114,14 @@ In racket there are couple of Built-In Data types. From those we are going to de
 #f               ; false
 ```
 
-### :bulb:Comments
+### :bulb:Comments:bulb:
 
 In general, you want to make your code as legible as possible. Because people have to understand your code, you should add comments in clear English to your code. In Racket you can do this using semicolons. Any text that appears after a semicolon on a line will be a comment and Racket will not evaluate that text. We use semi-colon `;` for single line comment and for block of comments we use hash `#|` `#|` . The comments can also be nested using hash.
 1. Single line comment using `;`.
 2. Block of comments using `#| ...Comments... #|`   
 
 *An example code is given below :-*
-```
+```Racket
 (define name "Jahid")  ; name = jahid (This is a comment)
 #| the name variable 
   has the string "jahid" (This is a block of comments)
@@ -138,7 +138,7 @@ In general, you want to make your code as legible as possible. Because people ha
 Vectors | Hash Tables | Structure | Libraries 
 ----------|----------|---------|---------
 
-### :label:Vectors
+### :label:Vectors:label:
 
 A **vector** is an array of values, indexed by loca­tion and opti­mized for random access. Though vectors come in ***immutable*** and ***mutable*** vari­ants, the length of a vector is always fixed. A basic mutable vector can be made with vector.
 1. Values are retrieved with `vector-ref.`
@@ -146,7 +146,7 @@ A **vector** is an array of values, indexed by loca­tion and opti­mized for ra
 *Another special thing is that Vectors and lists can be mutu­ally converted with `vector->list` and `list->vector`.*
 
 *An example code is given below :-*
-```
+```Racket
 (define vec (vector 'sym "str" 42))
 vec                         ; '#(sym "str" 42)
 (vector-ref vec 0)          ; 'sym
@@ -160,7 +160,7 @@ vec                         ; '#(foo 25 42)
 
 ```
 
-### :label:Hash Tables
+### :label:Hash Tables:label:
 
 A **hash table** is a mapping of keys to values, which can them­selves be any data type. A hash table can be **mutable** —meaning, values can be added, deleted, or updated. And hash table can also be **immutable** . An immutable hash table is created with `hash` and A mutable hash table is created with `make-hash`, and then can be changed with `hash-set`.
 1. Hash values can be retrieved with hash-ref.
@@ -169,7 +169,7 @@ A **hash table** is a mapping of keys to values, which can them­selves be any d
 4. Hash table changed using `hash-set`.
 
 *An example code is given below :-*
-```
+```Racket
 (define mht (make-hash))
 (hash-set! mht 'foo "bar")
 (hash-ref mht 'foo)          ; "bar"
@@ -178,14 +178,14 @@ A **hash table** is a mapping of keys to values, which can them­selves be any d
 
 ```
 
-### :label:Structures
+### :label:Structures:label:
 
 A struc­ture type is a user-defined data struc­ture with an arbi­trary number of fields. Like a hash table, a struc­ture type allows access to its fields by name. The `struct` form defines the struc­ture type itself, and also manu­fac­tures a `pred­i­cate`, plus `getters` and, for mutable struc­ture types, `setters` for each field.
 1. The getters and setters have read­able names.
 2. The struc­ture type can have fields added to its defi­n­i­tion without changing existing refer­ences.
 
 *An example code is given below :-*
-```
+```Racket
 (struct style (color size weight))
 (define s (style "red" 42 'bold))
 s                                    ; (style "red" 42 'bold)
@@ -195,7 +195,7 @@ s                                    ; (style "red" 42 'bold)
 (style-color s)                      ; "blue"
 ```
 
-### :label:Libraries
+### :label:Libraries:label:
 Every Racket source file begins with a #lang line The #lang line spec­i­fies what language should be used to inter­pret the source code in the file. There can be only one #lang line per source file. It’s always the first line of code. Most often, the simple #lang name nota­tion is used to invoke a language. We are going to describe two of the libraries which are very common in racket. The `#lang racket` and `#lang slideshow`.
 
 * **#lang racket:**
@@ -210,7 +210,7 @@ Every Racket source file begins with a #lang line The #lang line spec­i­fies w
 > The slideshow module acts as a language that includes all of racket except for printable<%>, also pict-creating functions from pict and slide-composing functions from slideshow/base. This is mostly used for creating slide presentation.
 > The main Slideshow function is slide, which adds a slide to the presentation with a given content. The slide function accepts any number of arguments.  For example, the “Hello World” presentation can be defined by the following module:
 
-```
+```Racket
 #lang slideshow 
  
 (slide
@@ -219,7 +219,7 @@ Every Racket source file begins with a #lang line The #lang line spec­i­fies w
 ```
 Various functions format paragraphs and generate bulleted items for lists. For example, item creates a bulleted paragraph that spans the middle two-third of the slide:
 
-```
+```Racket
 #lang slideshow
  
 (slide
@@ -232,14 +232,25 @@ Various functions format paragraphs and generate bulleted items for lists. For e
 
 # Programming Paradigms:
 
+Functional Programming | Object-Oriented | ???????
+----------|----------|---------
+
+Racket is a general-purpose, multi-paradigm programming language based on the Scheme dialect of Lisp. It is designed as a platform for programming language design and implementation.
+
+### Functional Programming
+Racket is what is called a functional programming language. It treats functions, variables and numbers in a way very similar to math, which makes comprehending program behavior easier for students with little to no programming background.
+
+### Object-Oriented
+
+
 ***
 
 # Under the Hood:
 
-Scripting Language | Memory Management | Pros & Cons
+Compile and Execution | Memory Management | Pros & Cons
 ----------|----------|---------
 
-### Language and compile, execution
+### :shield:Compile and Execution:shield:
 
 Compiled code produced by raco make relies on Racket executables to provide run-time support to the compiled code. However, raco exe can package code together with its run-time support to form an executable, and raco distribute can package the executable into a distribution that works on other machines. *Running an executable produced by raco exe will not improve performance over raco make.*
 
@@ -248,9 +259,9 @@ The raco exe command embeds a module, from source or byte code, into a copy of t
 *For example, the command:*
 ` raco exe --gui hello.rkt ` produces either "hello.exe" (Windows), "hello.app" (Mac OS), or "hello" (Unix), which runs the same as running the "hello.rkt" module in gracket.
 
-Racket is a general purpose, scripting language and it is a descendant of Lisp. The language also comes with primitives, such as eventspaces and custodians, which control resource management and enables the language to act like an operating system for loading and managing other programs.
+**Racket** is a general purpose, scripting language and it is a descendant of ***Lisp***. The language also comes with primitives, such as ***eventspaces*** and ***custodians***, which control resource management and enables the language to act like an operating system for loading and managing other programs.
 
-### Memory
+### :shield:Memory Management:shield:
 
 Racket uses both malloc and allocation functions provided by a garbage collector. Racket CGC uses a conservative garbage collector. This garbage collector normally only recognizes pointers to the beginning of allocated objects. Thus, a pointer into the middle of a GC-allocated string will normally not keep the string from being collected. The exception to this rule is that pointers saved on the stack or in registers may point to the middle of a collectable object. Thus, it is safe to loop over an array by incrementing a local pointer variable. 
 
@@ -266,7 +277,7 @@ The basic collector allocation functions are:
 > Allocates collectable memory that contains a mixture of pointers and atomic data. With the conservative collector, this function is the same as scheme_malloc, but on 3m, the type tag stored at the start of the block is used to determine the size and shape of the object for future garbage collection.
 
 
-### Pros and Cons
+### :shield:Pros and Cons:shield:
 
 * **Pros**
 
@@ -286,5 +297,4 @@ The basic collector allocation functions are:
 5. Racket has a huge difference in Syntax and Semantics compared to other languages. And it also function pretty much differently than other languages.
  
 
-
-Racket is a general purpose, scripting language and it is a descendant of Lisp. The language also comes with primitives, such as eventspaces and custodians, which control resource management and enables the language to act like an operating system for loading and managing other programs.
+***
