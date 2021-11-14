@@ -1,5 +1,3 @@
-# Racket
-
 ## Introduction:
 
 **Racket** is a general-purpose, multi-paradigm programming language based on the Scheme dialect of Lisp. It is designed as a platform for programming language design and implementation. The Racket platform provides an implementation of the Racket language. along with the **DrRacket** integrated development environment (IDE) written in Racket. The core Racket language is known for its extensive macro system which enables creating embedded and domain-specific languages, language constructs such as classes or modules, and separate dialects of Racket with different semantics. Racket includes both **bytecode** and **JIT** compilers. The bytecode compiler produces an internal bytecode format run by the Racket virtual machine, and the JIT compiler translates bytecode to machine code at runtime. This language pretty much different from other languages. The syntax and semantic are not like other object-oriented languages like ***JAVA***, ***Python***, ***JavaScript*** etc. 
