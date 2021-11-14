@@ -238,7 +238,7 @@ Functional Programming | Object-Oriented | ???????
 Racket is a general-purpose, multi-paradigm programming language based on the Scheme dialect of Lisp. It is designed as a platform for programming language design and implementation.
 
 ### Functional Programming
-Racket is what is called a functional programming language. It treats functions, variables and numbers in a way very similar to math, which makes comprehending program behavior easier for students with little to no programming background.
+Racket is what is called a functional programming language. It treats functions, variables and numbers in a way very similar to math. Racket belongs to a cate­gory of languages—also including Scheme, Common Lisp, and Haskell—that are asso­ci­ated with func­tional program­ming. Func­tional program­ming is a style of program­ming where func­tions receive certain data as input, process only that data, and return a result.
 
 ### Object-Oriented
 
