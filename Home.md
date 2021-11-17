@@ -7,4 +7,4 @@
 
 # MATLAB
 
-# Racket
+# [Racket](https://github.com/CS2613-FA2021/journal-entries-mdjahid30/wiki/Racket)
