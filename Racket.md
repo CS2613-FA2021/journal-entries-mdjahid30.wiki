@@ -230,7 +230,7 @@ Various functions format paragraphs and generate bulleted items for lists. For e
 
 # Programming Paradigms:
 
-Functional Programming | Object-Oriented | Imperative/procedural
+Functional Programming | Object-Oriented | Imperative
 ----------|----------|---------
 
 **Racket** is a general-purpose, multi-paradigm programming language based on the ***Scheme dialect of Lisp***. It is designed as a platform for programming language design and implementation.
@@ -322,8 +322,34 @@ Functional Programming | Object-Oriented | Imperative/procedural
     (grow (send other-fish get-size))))
 
 ```
-### :beginner:Imperative/procedural:beginner:
+### :beginner:Imperative:beginner:
 
+ Like many functional programming languages ***Typed Racket***, also supports ***imperative programming*** with mutable state. ***Typed Racket*** additionally allows mutable variables, but do not use them.
+
+* **Mutable Vectors:**
+> The **Void** return type means that this function does not return any value. The basic operation for updating a mutable vector is given below: 
+```Racket
+(: vector-set! : (All (a) (Vectorof a) Integer a -> Void))
+```
+* **Mutable Structs:**
+> There are also ***mutable structs***. These are defined by adding the #:mutable option to the struct definition. When we include the #:mutable option in a struct declaration, Typed Racket will generate additional functions for modifying the struct that can be used to update in place the x and y fields of the struct. An example code is given below:
+```Racket
+(define-struct Pt
+  ([x : Real] [y : Real])
+  #:mutable)
+
+(: set-Pt-x! : Pt Real -> Void)
+(: set-Pt-y! : Pt Real -> Void)
+
+(: pt-move! : Pt Real Real -> Void) 
+(define (pt-move! p dx dy)           ;; This function moves a point by the given offsets.
+  (begin
+    (set-Pt-x! p (+ (Pt-x p) dx))
+    (set-Pt-y! p (+ (Pt-y p) dy))))
+
+```
+
+ 
 ***
 
 # Under the Hood:
