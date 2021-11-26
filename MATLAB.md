@@ -270,7 +270,62 @@ To display functions in a library we use the following code:
 ***
 
 # Programming Paradigms:
+Functional Programming | Imperative Programming | Procedural Programming | Object-Oriented Programming 
+----------|----------|---------|---------
+
+### Functional Programming 
+Functional programming is a programming paradigm where programs are constructed by applying and composing functions. It is a declarative programming paradigm in which function definitions are trees of expressions that map values to other values, rather than a sequence of imperative statements which update the running state of the program. In functional programming, functions are treated as first-class citizens, meaning that they can be bound to names (including local identifiers), passed as arguments, and returned from other functions, just as any other data type can. This allows programs to be written in a declarative and composable style, where small functions are combined in a modular manner.
+
+### Imperative Programming
+imperative programming is a programming paradigm that uses statements that change a program's state. In much the same way that the imperative mood in natural languages expresses commands, an imperative program consists of commands for the computer to perform. Imperative programming focuses on describing how a program operates. The term is often used in contrast to declarative programming, which focuses on what the program should accomplish without specifying how the program should achieve the result.
+
+### Procedural Programming
+Procedural programming is a programming paradigm, derived from imperative programming,  based on the concept of the procedure call. Procedures (a type of routine or subroutine) simply contain a series of computational steps to be carried out. Any given procedure might be called at any point during a program's execution, including by other procedures or itself.
+
+
+### Object-Oriented Programming
+Object-oriented programming (OOP) is a programming paradigm based on the concept of "objects", which can contain data and code: data in the form of fields (often known as attributes or properties), and code, in the form of procedures (often known as methods).
+
+
 
 ***
 
 # Under the Hood:
+
+### Scripting and interpreted language
+MATLAB (an abbreviation of "MATrix LABoratory") is a proprietary multi-paradigm programming language and numeric computing environment developed by MathWorks. MATLAB is a scripting language, with core functions pre-compiled as mex files, so no need to run a compiler. Matlab was not designed as a programming language for generic tasks. It was designed for a very specific tasks, especially matrix/scalar operations.
+
+Matlab is an interpreted language. So in most cases there is no persistent intermediate form. However, there is an encrypted intermediate form called pcode and there are also the MATLAB compiler and MATLAB coder which delivers code in other high level languages such as C.
+
+### Memory
+When Matlab is idle it uses at least 40% of the computers memory. Memory requirements differ for MATLAB data types. We might be able to reduce the amount of memory used by your code by learning how MATLAB treats various data types.
+
+* Memory allocation
+1. **Arrays**
+> When you assign a numeric or character array to a variable, MATLAB allocates a contiguous block of memory and stores the array data in that block. MATLAB also stores information about the array data, such as its class and dimensions, in a small, separate block of memory called a header.
+
+2. **Structure and Cell Arrays**
+> While numeric arrays must be stored in a contiguous block of memory, structures and cell arrays can be stored in noncontiguous blocks. For structures and cell arrays, MATLAB creates a header not only for the array, but also for each field of the structure or each cell of the cell array. Therefore, the amount of memory required to store a structure or cell array depends not only on how much data it holds, but also on how it is constructed.
+
+* Memory management 
+When a MEX function returns control to MATLAB®, it returns the results of its computations in the output arguments—the mxArrays contained in the left-side arguments plhs[]. These arrays must have a temporary scope, so do not pass arrays created with the mexMakeArrayPersistent function in plhs. MATLAB destroys any mxArray created by the MEX function that is not in plhs. MATLAB also frees any memory that was allocated in the MEX function using the `mxCalloc`, `mxMalloc`, or `mxRealloc` functions.
+
+Any misconstructed arrays left over at the end of a binary MEX file execution have the potential to cause memory errors. MathWorks recommends that MEX functions destroy their own temporary arrays and free their own dynamically allocated memory. It is more efficient to perform this cleanup in the source MEX file than to rely on the automatic mechanism.
+
+### Pros and Cons
+
+* **Pros**
+1. Matlab is really great for statistical analysis.
+2. It is easy to visualize the code being written into matlab.
+3. It's easy to learn and use and has an user friendly library
+4. The codes are easy to debug in the matlab environment.
+5. Able to plot both 2d and 3d graphs with well labeled data.
+6. Performing mathematical operations on functions that also have functions nested within them.
+
+* **Cons**
+1. Matlab needs to be more compatible with different programs.
+2. Matlab is slow and crashes a lot.
+3. Because MATLAB is more of a mathematics and engineering help software, we cannot write a ton of in-depth code using it.
+4. It makes the system slow and takes up lot of resources.
+5. It is not accessible for unlimited and that's why it is not accessible like other language.
+6. Matlab takes up lot of memory. When Matlab is idle it uses at least 40% of the computers memory.
