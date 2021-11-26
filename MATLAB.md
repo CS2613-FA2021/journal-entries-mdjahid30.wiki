@@ -8,7 +8,7 @@
 Variables | Operators | Comments | Data Types 
 ----------|----------|---------|---------
 
-### Variables: 
+### :sparkle:Variables:sparkle: 
 In MATLAB environment, every variable is an array or matrix. We can assign variables in a simple way. We can have multiple assignments on the same line.
 
 *Some example code is given below:*
@@ -38,7 +38,7 @@ There are two special command that is a bit different from other language so far
 In **Matlab** all the variables are saved in the workspace. So, we can delete any specific variable or all the variables when we don't need it anymore.
 We use `clear variable_name` to delete a specific variable and  `clear` to delete all the variables. And if we want to clear the workspace we simply use `clc`.
  
-### Data Types: 
+### :sparkle:Data Types:sparkle: 
 MATLAB does not require any type declaration or dimension statements. Whenever MATLAB encounters a new variable name, it creates the variable and allocates appropriate memory space. If the variable already exists, then MATLAB replaces the original content with new content and allocates new storage space, where necessary.
 *An example code is given below:*
 ```Matlab
@@ -67,7 +67,7 @@ mat2cell | Convert array to cell array with potentially different sized cells
 num2cell | Convert array to cell array with consistently sized cells
 
 
-### Operators: 
+### :sparkle:Operators:sparkle: 
 An operator is a symbol that tells the compiler to perform specific mathematical or logical manipulations. MATLAB is designed to operate primarily on whole matrices and arrays. Therefore, operators in MATLAB work both on scalar and non-scalar data. We will discuss the major operators below:-
 
 * Arithmetic Operators:
@@ -117,7 +117,7 @@ union | Sets union of two arrays
 unique | Unique values in array
 
 
-### Comments:
+### :sparkle:Comments:sparkle:
 To add comments to MATLAB code, we use the percent `%` symbol. Comment lines can appear anywhere in a code file, and we can append comments to the end of a line of code.
 
 *An example code is given below:*
@@ -139,7 +139,7 @@ To add comments to MATLAB code, we use the percent `%` symbol. Comment lines can
 Functions | Arrays | Structures | Libraries 
 ----------|----------|---------|---------
 
-### Functions: 
+### :eight_pointed_black_star:Functions:eight_pointed_black_star: 
 A function is a group of statements that together perform a task. In MATLAB, functions are defined in separate files. The name of the file and of the function should be the same. Functions operate on variables within their own workspace, which is also called the ***local workspace***, separate from the workspace you access at the MATLAB command prompt which is called the ***base workspace***. Functions can accept more than one input arguments and may return more than one output arguments.
 
 *An example code is given below:*
@@ -189,7 +189,7 @@ result1 = power(7, 3)     % result1 = 343
 result2 = power(4, 2)     % resul2 = 16
 ```
 
-### Arrays: 
+### :eight_pointed_black_star:Arrays:eight_pointed_black_star: 
 All variables of all data types in MATLAB are multidimensional arrays. A vector is a one-dimensional array and a matrix is a two-dimensional array. There are some function that create some special arrays. We are going to discuss some of them here.
 * **zeros():**
 > The zeros() function creates an array of all zeros.
@@ -224,7 +224,7 @@ All variables of all data types in MATLAB are multidimensional arrays. A vector 
    %}
 ```
 
-### Structures: 
+### :eight_pointed_black_star:Structures:eight_pointed_black_star: 
 A structure array is a data type that groups related data using data containers called fields. Each field can contain any type of data. Access data in a structure using dot notation of the form structName.fieldName. 
 *When we have data to put into a new structure, create the structure using dot notation to name its fields one at a time. An example code is given below:
 ```Matlab
@@ -239,7 +239,7 @@ A structure array is a data type that groups related data using data containers 
       b: {'A'  'B'  'C'}
   %}
 ```
-### Libraries: 
+### :eight_pointed_black_star:Libraries:eight_pointed_black_star: 
 
 
 * **Custom Libraries**
@@ -273,17 +273,17 @@ To display functions in a library we use the following code:
 Functional Programming | Imperative Programming | Procedural Programming | Object-Oriented Programming 
 ----------|----------|---------|---------
 
-### Functional Programming 
+### :infinity:Functional Programming:infinity: 
 Functional programming is a programming paradigm where programs are constructed by applying and composing functions. It is a declarative programming paradigm in which function definitions are trees of expressions that map values to other values, rather than a sequence of imperative statements which update the running state of the program. In functional programming, functions are treated as first-class citizens, meaning that they can be bound to names (including local identifiers), passed as arguments, and returned from other functions, just as any other data type can. This allows programs to be written in a declarative and composable style, where small functions are combined in a modular manner.
 
-### Imperative Programming
+### :infinity:Imperative Programming:infinity:
 imperative programming is a programming paradigm that uses statements that change a program's state. In much the same way that the imperative mood in natural languages expresses commands, an imperative program consists of commands for the computer to perform. Imperative programming focuses on describing how a program operates. The term is often used in contrast to declarative programming, which focuses on what the program should accomplish without specifying how the program should achieve the result.
 
-### Procedural Programming
+### :infinity:Procedural Programming:infinity:
 Procedural programming is a programming paradigm, derived from imperative programming,  based on the concept of the procedure call. Procedures (a type of routine or subroutine) simply contain a series of computational steps to be carried out. Any given procedure might be called at any point during a program's execution, including by other procedures or itself.
 
 
-### Object-Oriented Programming
+### :infinity:Object-Oriented Programming:infinity:
 Object-oriented programming (OOP) is a programming paradigm based on the concept of "objects", which can contain data and code: data in the form of fields (often known as attributes or properties), and code, in the form of procedures (often known as methods).
 
 
@@ -292,12 +292,12 @@ Object-oriented programming (OOP) is a programming paradigm based on the concept
 
 # Under the Hood:
 
-### Scripting and interpreted language
+### :diamonds:Scripting and interpreted language:diamonds:
 MATLAB (an abbreviation of "MATrix LABoratory") is a proprietary multi-paradigm programming language and numeric computing environment developed by MathWorks. MATLAB is a scripting language, with core functions pre-compiled as mex files, so no need to run a compiler. Matlab was not designed as a programming language for generic tasks. It was designed for a very specific tasks, especially matrix/scalar operations.
 
 Matlab is an interpreted language. So in most cases there is no persistent intermediate form. However, there is an encrypted intermediate form called pcode and there are also the MATLAB compiler and MATLAB coder which delivers code in other high level languages such as C.
 
-### Memory
+### :diamonds:Memory:diamonds:
 When Matlab is idle it uses at least 40% of the computers memory. Memory requirements differ for MATLAB data types. We might be able to reduce the amount of memory used by your code by learning how MATLAB treats various data types.
 
 * Memory allocation
@@ -312,7 +312,7 @@ When a MEX function returns control to MATLAB®, it returns the results of its c
 
 Any misconstructed arrays left over at the end of a binary MEX file execution have the potential to cause memory errors. MathWorks recommends that MEX functions destroy their own temporary arrays and free their own dynamically allocated memory. It is more efficient to perform this cleanup in the source MEX file than to rely on the automatic mechanism.
 
-### Pros and Cons
+### :diamonds:Pros and Cons:diamonds:
 
 * **Pros**
 1. Matlab is really great for statistical analysis.
