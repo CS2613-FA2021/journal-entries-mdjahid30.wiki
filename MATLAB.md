@@ -8,7 +8,7 @@
 Variables | Operators | Comments | Data Types 
 ----------|----------|---------|---------
 
-### :sparkle:Variables:sparkle: 
+### :comet:Variables:comet:
 In MATLAB environment, every variable is an array or matrix. We can assign variables in a simple way. We can have multiple assignments on the same line.
 
 *Some example code is given below:*
@@ -38,7 +38,7 @@ There are two special command that is a bit different from other language so far
 In **Matlab** all the variables are saved in the workspace. So, we can delete any specific variable or all the variables when we don't need it anymore.
 We use `clear variable_name` to delete a specific variable and  `clear` to delete all the variables. And if we want to clear the workspace we simply use `clc`.
  
-### :sparkle:Data Types:sparkle: 
+### :comet:Data Types:comet: 
 MATLAB does not require any type declaration or dimension statements. Whenever MATLAB encounters a new variable name, it creates the variable and allocates appropriate memory space. If the variable already exists, then MATLAB replaces the original content with new content and allocates new storage space, where necessary.
 *An example code is given below:*
 ```Matlab
@@ -67,7 +67,7 @@ mat2cell | Convert array to cell array with potentially different sized cells
 num2cell | Convert array to cell array with consistently sized cells
 
 
-### :sparkle:Operators:sparkle: 
+### :comet:Operators:comet: 
 An operator is a symbol that tells the compiler to perform specific mathematical or logical manipulations. MATLAB is designed to operate primarily on whole matrices and arrays. Therefore, operators in MATLAB work both on scalar and non-scalar data. We will discuss the major operators below:-
 
 * Arithmetic Operators:
@@ -117,7 +117,7 @@ union | Sets union of two arrays
 unique | Unique values in array
 
 
-### :sparkle:Comments:sparkle:
+### :comet:Comments:comet:
 To add comments to MATLAB code, we use the percent `%` symbol. Comment lines can appear anywhere in a code file, and we can append comments to the end of a line of code.
 
 *An example code is given below:*
@@ -139,7 +139,7 @@ To add comments to MATLAB code, we use the percent `%` symbol. Comment lines can
 Functions | Arrays | Structures | Libraries 
 ----------|----------|---------|---------
 
-### :eight_pointed_black_star:Functions:eight_pointed_black_star: 
+### :beginner:Functions:beginner: 
 A function is a group of statements that together perform a task. In MATLAB, functions are defined in separate files. The name of the file and of the function should be the same. Functions operate on variables within their own workspace, which is also called the ***local workspace***, separate from the workspace you access at the MATLAB command prompt which is called the ***base workspace***. Functions can accept more than one input arguments and may return more than one output arguments.
 
 *An example code is given below:*
@@ -189,7 +189,7 @@ result1 = power(7, 3)     % result1 = 343
 result2 = power(4, 2)     % resul2 = 16
 ```
 
-### :eight_pointed_black_star:Arrays:eight_pointed_black_star: 
+### :beginner:Arrays:beginner: 
 All variables of all data types in MATLAB are multidimensional arrays. A vector is a one-dimensional array and a matrix is a two-dimensional array. There are some function that create some special arrays. We are going to discuss some of them here.
 * **zeros():**
 > The zeros() function creates an array of all zeros.
@@ -224,7 +224,7 @@ All variables of all data types in MATLAB are multidimensional arrays. A vector 
    %}
 ```
 
-### :eight_pointed_black_star:Structures:eight_pointed_black_star: 
+### :beginner:Structures:beginner: 
 A structure array is a data type that groups related data using data containers called fields. Each field can contain any type of data. Access data in a structure using dot notation of the form structName.fieldName. 
 *When we have data to put into a new structure, create the structure using dot notation to name its fields one at a time. An example code is given below:
 ```Matlab
@@ -239,7 +239,7 @@ A structure array is a data type that groups related data using data containers 
       b: {'A'  'B'  'C'}
   %}
 ```
-### :eight_pointed_black_star:Libraries:eight_pointed_black_star: 
+### :beginner:Libraries:beginner: 
 
 
 * **Custom Libraries**
@@ -308,9 +308,8 @@ When Matlab is idle it uses at least 40% of the computers memory. Memory require
 > While numeric arrays must be stored in a contiguous block of memory, structures and cell arrays can be stored in noncontiguous blocks. For structures and cell arrays, MATLAB creates a header not only for the array, but also for each field of the structure or each cell of the cell array. Therefore, the amount of memory required to store a structure or cell array depends not only on how much data it holds, but also on how it is constructed.
 
 * Memory management 
-When a MEX function returns control to MATLAB®, it returns the results of its computations in the output arguments—the mxArrays contained in the left-side arguments plhs[]. These arrays must have a temporary scope, so do not pass arrays created with the mexMakeArrayPersistent function in plhs. MATLAB destroys any mxArray created by the MEX function that is not in plhs. MATLAB also frees any memory that was allocated in the MEX function using the `mxCalloc`, `mxMalloc`, or `mxRealloc` functions.
-
-Any misconstructed arrays left over at the end of a binary MEX file execution have the potential to cause memory errors. MathWorks recommends that MEX functions destroy their own temporary arrays and free their own dynamically allocated memory. It is more efficient to perform this cleanup in the source MEX file than to rely on the automatic mechanism.
+> When a MEX function returns control to MATLAB®, it returns the results of its computations in the output arguments—the mxArrays contained in the left-side arguments plhs[]. These arrays must have a temporary scope, so do not pass arrays created with the mexMakeArrayPersistent function in plhs. MATLAB destroys any mxArray created by the MEX function that is not in plhs. MATLAB also frees any memory that was allocated in the MEX function using the `mxCalloc`, `mxMalloc`, or `mxRealloc` functions.
+> Any misconstructed arrays left over at the end of a binary MEX file execution have the potential to cause memory errors. MathWorks recommends that MEX functions destroy their own temporary arrays and free their own dynamically allocated memory. It is more efficient to perform this cleanup in the source MEX file than to rely on the automatic mechanism.
 
 ### :diamonds:Pros and Cons:diamonds:
 
