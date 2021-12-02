@@ -277,6 +277,25 @@ Functional Programming | Imperative Programming | Procedural Programming | Objec
 ### :infinity:Functional Programming:infinity: 
 Functional programming is a programming paradigm where programs are constructed by applying and composing functions. It is a declarative programming paradigm in which function definitions are trees of expressions that map values to other values, rather than a sequence of imperative statements which update the running state of the program. In functional programming, functions are treated as first-class citizens, meaning that they can be bound to names (including local identifiers), passed as arguments, and returned from other functions, just as any other data type can. This allows programs to be written in a declarative and composable style, where small functions are combined in a modular manner.
 
+*An Example code is given below:*
+```Matlab
+% Minimum and Maximum example
+min_and_max = @(x) [min(x), max(x)];
+min_and_max([3 4 1 6 2])     ; result = 1   6
+
+% Map
+x = [3 4 1 6 2];
+[extrema, indices] = map({x}, {@min, @max})  ; extrema = 1   6 and indices = 3   4
+```
+* Matlab also support Anonymous function. An example code is given below: 
+```Matlab
+fib = @(f, n) iif(n <= 2, 1, ...                      % First two numbers
+                  true,   @() f(f, n-1) + f(f, n-2)); % All later numbers
+
+fib(fib, 6)   % result = 8
+```
+
+
 ### :infinity:Imperative Programming:infinity:
 imperative programming is a programming paradigm that uses statements that change a program's state. In much the same way that the imperative mood in natural languages expresses commands, an imperative program consists of commands for the computer to perform. Imperative programming focuses on describing how a program operates. The term is often used in contrast to declarative programming, which focuses on what the program should accomplish without specifying how the program should achieve the result.
 
@@ -284,10 +303,34 @@ imperative programming is a programming paradigm that uses statements that chang
 Procedural programming is a programming paradigm, derived from imperative programming,  based on the concept of the procedure call. Procedures (a type of routine or subroutine) simply contain a series of computational steps to be carried out. Any given procedure might be called at any point during a program's execution, including by other procedures or itself.
 
 
+
+
 ### :infinity:Object-Oriented Programming:infinity:
 Object-oriented programming (OOP) is a programming paradigm based on the concept of "objects", which can contain data and code: data in the form of fields (often known as attributes or properties), and code, in the form of procedures (often known as methods).
 
+*An Example code is given below:*
+```Matlab
+% defining class to describe a censor array
+classdef censor
+    properties
+        Wavelength %  wavelength of source
+        Data       % sample censor data
+        SampleRate % Sample rate (Hz)
+    end
+end
+```
+```Matlab
+% Implementing Application-Specific Methods
+function mag = [mags,fflip] = magfft(obj, zpt)
+mag = zeros(obj.NumSamples, zpt); 
+...
+end
 
+% Accessing Properties with Get and Set Methods
+function NumSensors = get.NumSensors(obj)
+NumSensors = size(obj.Data, 2);
+end
+```
 
 ***
 
