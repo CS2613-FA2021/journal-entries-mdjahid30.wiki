@@ -293,24 +293,61 @@ Object-oriented programming (OOP) is a programming paradigm based on the concept
 
 # Under the Hood:
 
-### :diamonds:Scripting and interpreted language:diamonds:
+Interpreted Language | Usage in real world | Memory Management | Pros & Cons 
+----------|----------|---------|---------
+
+### :diamonds:Interpreted language:diamonds:
 MATLAB (an abbreviation of "MATrix LABoratory") is a proprietary multi-paradigm programming language and numeric computing environment developed by MathWorks. MATLAB is a scripting language, with core functions pre-compiled as mex files, so no need to run a compiler. Matlab was not designed as a programming language for generic tasks. It was designed for a very specific tasks, especially matrix/scalar operations.
 
 Matlab is an interpreted language. So in most cases there is no persistent intermediate form. However, there is an encrypted intermediate form called pcode and there are also the MATLAB compiler and MATLAB coder which delivers code in other high level languages such as C.
 
-### :diamonds:Memory:diamonds:
+### :diamonds:Usage in Real World:diamonds:
+Millions of engineers and scientists worldwide use MATLAB for a range of applications, in industry and academia, including deep learning and machine learning, signal processing and communications, image and video processing, control systems, test and measurement, computational finance, and computational biology. There are lot of real-life usage in matlab. Below we are going to discuss some of them:-
+
+1. **Digital signal processing:**
+> Digital signal processing is the usage of digital processing such as by computers or specialized digital signal processors to perform a range of signal processing operations. uses of Matlab products make it easy to use signal processing techniques to analyze time series data and also provides a unified workflow for the development of embedded systems and streaming applications.
+
+2. **Wireless communications:**
+> Wireless communication is a broad term used for connecting two devices using a wireless signal. Teams in wireless Engineering use Matlab too reduce development time, eliminate design problems early, and streamline testing and verification.
+
+3. **Mechatronics:**
+> Mechatronics is the technology combining electronics and mechanical engineering. Mechatronic systems require integrating mechanical, electrical, control, and embedded software subsystems. Uses of Matlab allows you to design and simulate all of this in a single environment.
+
+4. **Image processing and computer vision:**
+> Image processing is mainly focused on the processing of raw images and making them ready for other tasks such as computer vision. Computer vision, on the other hand, looks at images like the human eye. It involves understanding and predicting the visual output. Algorithm building is vital for image processing and computer vision. Uses of Matlab provides a comprehensive environment to analyze images and build algorithms.
+
+5. **Robotics:**
+> Robotics is an interdisciplinary field of science and engineering. It involves mechanical engineering, electronic engineering, and computer science to name a few to create robots or human-like machines. Robotics researchers and engineers use MATLAB to design and tune algorithms, model real-world systems, and automatically generate code – all from one software environment.
+
+6. **Data Analytics:**
+> Data Analytics is the process of studying data in order to gain insights. It is mostly done with the help of other software and tools. Engineering and IT people are using Matlab to build the Big Data Analytics Systems.
+
+7. **Deep Learning:**
+> Deep learning is a broader family of machine learning. Uses of Matlab is such that with just a few simple lines of coding one can build deep learning models without having to be an expert.
+
+
+
+### :diamonds:Memory Management:diamonds:
 When Matlab is idle it uses at least 40% of the computers memory. Memory requirements differ for MATLAB data types. We might be able to reduce the amount of memory used by your code by learning how MATLAB treats various data types.
 
-* Memory allocation
+* **Memory allocation**
 1. **Arrays**
 > When you assign a numeric or character array to a variable, MATLAB allocates a contiguous block of memory and stores the array data in that block. MATLAB also stores information about the array data, such as its class and dimensions, in a small, separate block of memory called a header.
 
 2. **Structure and Cell Arrays**
 > While numeric arrays must be stored in a contiguous block of memory, structures and cell arrays can be stored in noncontiguous blocks. For structures and cell arrays, MATLAB creates a header not only for the array, but also for each field of the structure or each cell of the cell array. Therefore, the amount of memory required to store a structure or cell array depends not only on how much data it holds, but also on how it is constructed.
 
-* Memory management 
+* **Memory management** 
 > When a MEX function returns control to MATLAB®, it returns the results of its computations in the output arguments—the mxArrays contained in the left-side arguments plhs[]. These arrays must have a temporary scope, so do not pass arrays created with the mexMakeArrayPersistent function in plhs. MATLAB destroys any mxArray created by the MEX function that is not in plhs. MATLAB also frees any memory that was allocated in the MEX function using the `mxCalloc`, `mxMalloc`, or `mxRealloc` functions.
 > Any misconstructed arrays left over at the end of a binary MEX file execution have the potential to cause memory errors. MathWorks recommends that MEX functions destroy their own temporary arrays and free their own dynamically allocated memory. It is more efficient to perform this cleanup in the source MEX file than to rely on the automatic mechanism.
+
+* **Memory management functions**
+> A list of memomry management functions is listed below:
+1. `clear` - Removes variables from memory.
+2. `pack`  - Saves the existing variables to disk, and then reloads them contiguously.
+3. `save`  - Selectively persists variables to disk.
+4. `load`  - Reloads a data file saved with the save function.
+5. `quit`  - Exits MATLAB and returns all allocated memory to the system.
 
 ### :diamonds:Pros and Cons:diamonds:
 
@@ -329,3 +366,6 @@ When Matlab is idle it uses at least 40% of the computers memory. Memory require
 4. It makes the system slow and takes up lot of resources.
 5. It is not accessible for unlimited and that's why it is not accessible like other language.
 6. Matlab takes up lot of memory. When Matlab is idle it uses at least 40% of the computers memory.
+
+
+***
